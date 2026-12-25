@@ -375,6 +375,43 @@ The Expo 50 dependency tree remains pinned, consistent with the existing `tar` e
 
 ---
 
+### plist vulnerability
+
+**Package:** plist@3.1.1  
+**Severity:** High  
+**CVE/Advisory:** CVE-2026-124078 / GHSA-rwwr-mcmf-whxp
+
+**Source:**
+
+Transitive dependency introduced through Expo configuration tooling.
+
+Dependency chain:
+
+```text
+expo@50.0.21
+└── @expo/config-plugins@7.9.2
+    └── xcode@3.0.1
+        └── simple-plist@1.3.1
+            └── plist@3.1.1
+```
+
+**Risk assessment:**
+
+The installed version plist@3.1.1 is outside the affected version range specified in the security advisory.
+
+The advisory affects versions >=5.0.0, <5.0.1. The installed version 3.1.1 is therefore not vulnerable to this issue.
+
+Additionally, the dependency is introduced through Apple/Xcode-related tooling and is not part of the Android application's production runtime.
+
+**Decision:**
+
+No action required.
+
+The finding is not applicable to the currently installed dependency version. No dependency update or override is necessary.
+
+**Review status:** Not affected  
+**Review trigger:** Reevaluate if the resolved plist version changes.
+
 ## Resolved Issues
 
 ### protobufjs vulnerability
@@ -470,10 +507,10 @@ Dependency chain:
 
 Additional affected path:
 
-    expo
-    └── @expo/cli
-        └── cacache (14.0.0 - 18.0.4)
-            └── tar
+    expo@50.0.21
+    └── @expo/cli@0.17.13
+        └── cacache@15.3.0
+            └── tar@6.2.1
 
 **Risk assessment:**
 
@@ -484,6 +521,15 @@ The dependency is used by Expo build tooling rather than application business lo
 The available automatic remediation requires upgrading Expo to a newer major version. `npm audit fix --force` currently proposes an upgrade to Expo 57, which represents a breaking framework upgrade and is outside the scope of the current dependency maintenance change.
 
 No direct application usage of the vulnerable `tar` functionality exists.
+
+The installed Expo CLI version (0.17.13) is the final published
+release in the 0.17.x series and is pinned by Expo 50.0.21.
+
+Both @expo/cli and cacache require tar 6.x. Version 6.2.1
+is the final published release in the tar 6.x series.
+
+No compatible patched release exists within the declared
+dependency constraints.
 
 **Decision:**
 
