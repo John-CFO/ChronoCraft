@@ -375,6 +375,43 @@ The Expo 50 dependency tree remains pinned, consistent with the existing `tar` e
 
 ---
 
+### plist vulnerability
+
+**Package:** plist@3.1.1  
+**Severity:** High  
+**CVE/Advisory:** CVE-2026-124078 / GHSA-rwwr-mcmf-whxp
+
+**Source:**
+
+Transitive dependency introduced through Expo configuration tooling.
+
+Dependency chain:
+
+```text
+expo@50.0.21
+└── @expo/config-plugins@7.9.2
+    └── xcode@3.0.1
+        └── simple-plist@1.3.1
+            └── plist@3.1.1
+```
+
+**Risk assessment:**
+
+The installed version plist@3.1.1 is outside the affected version range specified in the security advisory.
+
+The advisory affects versions >=5.0.0, <5.0.1. The installed version 3.1.1 is therefore not vulnerable to this issue.
+
+Additionally, the dependency is introduced through Apple/Xcode-related tooling and is not part of the Android application's production runtime.
+
+**Decision:**
+
+No action required.
+
+The finding is not applicable to the currently installed dependency version. No dependency update or override is necessary.
+
+**Review status:** Not affected  
+**Review trigger:** Reevaluate if the resolved plist version changes.
+
 ## Resolved Issues
 
 ### protobufjs vulnerability
