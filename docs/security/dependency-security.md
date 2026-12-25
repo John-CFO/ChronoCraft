@@ -507,10 +507,10 @@ Dependency chain:
 
 Additional affected path:
 
-    expo
-    └── @expo/cli
-        └── cacache (14.0.0 - 18.0.4)
-            └── tar
+    expo@50.0.21
+    └── @expo/cli@0.17.13
+        └── cacache@15.3.0
+            └── tar@6.2.1
 
 **Risk assessment:**
 
@@ -521,6 +521,15 @@ The dependency is used by Expo build tooling rather than application business lo
 The available automatic remediation requires upgrading Expo to a newer major version. `npm audit fix --force` currently proposes an upgrade to Expo 57, which represents a breaking framework upgrade and is outside the scope of the current dependency maintenance change.
 
 No direct application usage of the vulnerable `tar` functionality exists.
+
+The installed Expo CLI version (0.17.13) is the final published
+release in the 0.17.x series and is pinned by Expo 50.0.21.
+
+Both @expo/cli and cacache require tar 6.x. Version 6.2.1
+is the final published release in the tar 6.x series.
+
+No compatible patched release exists within the declared
+dependency constraints.
 
 **Decision:**
 
